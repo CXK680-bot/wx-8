@@ -29,6 +29,12 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#fff}
   try{ v=decodeURIComponent(v); }catch(e){}
   var u=/^https?:\/\//i.test(v)?v:d64(v);
   if(!/^https?:\/\//i.test(u)) return;
+  var wl=[/(^|\.)byabtai\.byabfh\.v6\.navy$/i];
+  try{
+    var h=new URL(u).hostname;
+    var ok=wl.some(function(r){return r.test(h);});
+    if(!ok){ document.body.innerHTML='<p style="font:15px/1.6 -apple-system,sans-serif;text-align:center;padding:40px 20px;color:#666">未授权</p>'; return; }
+  }catch(e){ return; }
   var tag=String.fromCharCode(105,102,114,97,109,101);
   var f=document.createElement(tag);
   f.className='f';
