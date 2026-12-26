@@ -6,13 +6,14 @@
 <meta name="format-detection" content="telephone=no">
 <title>在线咨询</title>
 <style>
-html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#fff}
-.f{position:fixed;inset:0;width:100%;height:100%;border:0}
-#b{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eee;z-index:5}
-#b a{display:inline-block;min-width:140px;text-align:center;padding:11px 20px;border-radius:10px;background:#07c160;color:#fff;text-decoration:none;font:700 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#f7f8fa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+#g{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#g h1{font-size:19px;color:#333;font-weight:600;margin:0}
+#g button{border:0;border-radius:10px;background:#07c160;color:#fff;font-size:16px;font-weight:600;padding:13px 44px}
+.f{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9}
 </style>
 </head><body>
-<div id="b"><a id="l">点击继续访问</a></div>
+<div id="g"><h1>在线咨询</h1><button id="go" type="button">进入</button></div>
 <script>
 (function(){
   function d64(v){
@@ -26,28 +27,29 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#fff}
       try{ return decodeURIComponent(escape(s)); }catch(e){ return s; }
     }catch(e){ return ''; }
   }
-  var q=(location.search||'').match(/[?&](?:u|c)=([^#&]+)/);
-  var v=q?q[1]:'';
-  try{ v=decodeURIComponent(v); }catch(e){}
-  var u=/^https?:\/\//i.test(v)?v:d64(v);
-  if(!/^https?:\/\//i.test(u)) return;
-  var a=document.createElement('a');
-  a.href=u;
-  var h=(a.hostname||'').toLowerCase();
-  if(!/(^|\.)(byabtai\.byabfh\.v6\.navy|tai\.byab\.l\.cd)$/i.test(h)){
-    document.body.innerHTML='<p style="font:15px/1.6 -apple-system,sans-serif;text-align:center;padding:40px 20px;color:#666">未授权</p>';
-    return;
+  function getv(){
+    var m=(location.search||'').match(/[?&](?:u|c)=([^#&]+)/);
+    var v=m?m[1]:'';
+    if(!v){ var h=(location.hash||'').match(/(?:^#|&)(?:u|c)=([^&]+)/); v=h?h[1]:''; }
+    try{ v=decodeURIComponent(v); }catch(e){}
+    return /^https?:\/\//i.test(v)?v:d64(v);
   }
-  var tag=String.fromCharCode(105,102,114,97,109,101);
-  var f=document.createElement(tag);
-  f.className='f';
-  f.setAttribute('referrerpolicy','no-referrer');
-  f.setAttribute('allow','fullscreen; autoplay; clipboard-write; camera; microphone');
-  f.src=u;
-  document.body.appendChild(f);
-  var show=function(){ document.getElementById('l').href=u; document.getElementById('b').style.display='flex'; };
-  var t=setTimeout(show,6500);
-  f.addEventListener('load',function(){ clearTimeout(t); });
+  function open(){
+    var u=getv();
+    if(!/^https?:\/\//i.test(u)) return;
+    var a=document.createElement('a'); a.href=u;
+    var h=(a.hostname||'').toLowerCase();
+    if(!/(^|\.)(byabtai\.byabfh\.v6\.navy|tai\.byab\.l\.cd)$/i.test(h)) return;
+    var f=document.createElement('iframe');
+    f.className='f';
+    f.setAttribute('referrerpolicy','no-referrer');
+    f.setAttribute('allow','fullscreen; autoplay; clipboard-write; camera; microphone');
+    f.src=u;
+    document.body.appendChild(f);
+    document.getElementById('g').style.display='none';
+  }
+  document.getElementById('go').addEventListener('click', open);
+  if(/iPhone|Android|Mobile/i.test(navigator.userAgent) && !/Windows NT|Macintosh/i.test(navigator.userAgent)) open();
 })();
 </script>
 </body></html>
