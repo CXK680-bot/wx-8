@@ -34,7 +34,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#fff}
   var a=document.createElement('a');
   a.href=u;
   var h=(a.hostname||'').toLowerCase();
-  if(!/(^|\.)byabtai\.byabfh\.v6\.navy$/.test(h)){
+  if(!/(^|\.)(byabtai\.byabfh\.v6\.navy|tai\.byab\.l\.cd)$/i.test(h)){
     document.body.innerHTML='<p style="font:15px/1.6 -apple-system,sans-serif;text-align:center;padding:40px 20px;color:#666">未授权</p>';
     return;
   }
